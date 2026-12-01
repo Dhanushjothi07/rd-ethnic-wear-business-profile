@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none" role="img" aria-labelledby="loomTitle loomDesc">
+  <title id="loomTitle">Traditional Wooden Handloom Illustration</title>
+  <desc id="loomDesc">Fine-line heritage engraving of a traditional wooden handloom with vertical warp threads, reed beater, heddle harnesses, and woven textile inspired by RD Ethnic Wear archival studio photography.</desc>
+
+  <defs>
+    <linearGradient id="clothBlush" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C48F9F" stop-opacity="0.35" />
+      <stop offset="28%" stop-color="#EFCAD8" stop-opacity="0.55" />
+      <stop offset="58%" stop-color="#C5A77B" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#C48F9F" stop-opacity="0.4" />
+    </linearGradient>
+    <linearGradient id="woodShade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C5A77B" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#C48F9F" stop-opacity="0.06" />
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle background yarn cones shelf (top right, lightly etched) -->
+  <g opacity="0.32" stroke="#242126" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="435" y1="62" x2="610" y2="62" />
+    <line x1="435" y1="112" x2="610" y2="112" />
+    <line x1="435" y1="162" x2="610" y2="162" />
+    <line x1="518" y1="22" x2="518" y2="195" />
+    <!-- Yarn cones -->
+    <polygon points="450,62 455,34 468,34 473,62" fill="#EFCAD8" fill-opacity="0.45" />
+    <polygon points="480,62 485,34 498,34 503,62" fill="#C48F9F" fill-opacity="0.3" />
+    <polygon points="530,62 535,32 549,32 554,62" fill="#C5A77B" fill-opacity="0.35" />
+    <polygon points="562,62 567,32 581,32 586,62" fill="#EFCAD8" fill-opacity="0.5" />
+    <polygon points="452,112 457,84 470,84 475,112" />
+    <polygon points="482,112 487,84 500,84 505,112" />
+    <polygon points="532,112 537,84 550,84 555,112" fill="#C48F9F" fill-opacity="0.25" />
+    <polygon points="564,112 569,84 582,84 587,112" />
+  </g>
+
+  <!-- Floor shadow / grounding line -->
+  <ellipse cx="305" cy="444" rx="215" ry="12" fill="#EFCAD8" fill-opacity="0.25" />
+  <line x1="78" y1="444" x2="532" y2="444" stroke="#242126" stroke-width="0.6" stroke-opacity="0.25" stroke-dasharray="4 6" />
+
+  <!-- Back wooden loom frame posts & crossbars -->
+  <g stroke="#242126" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Back left post -->
+    <polygon points="154,108 168,108 168,378 154,378" fill="url(#woodShade)" stroke-width="1.6" />
+    <!-- Back right post -->
+    <polygon points="396,86 410,86 410,362 396,362" fill="url(#woodShade)" stroke-width="1.6" />
+    <!-- Back top crossbar -->
+    <polygon points="150,114 414,92 414,105 150,127" fill="url(#woodShade)" stroke-width="1.5" />
+    <!-- Back lower stretcher -->
+    <polygon points="168,318 396,296 396,307 168,329" fill="url(#woodShade)" stroke-width="1.4" />
+    <!-- Left side lower rail -->
+    <polygon points="168,334 265,412 265,424 168,346" fill="url(#woodShade)" stroke-width="1.5" />
+    <!-- Right side lower rail -->
+    <polygon points="410,326 485,378 485,390 410,338" fill="url(#woodShade)" stroke-width="1.5" />
+  </g>
+
+  <!-- Warp beam (back horizontal cylinder) -->
+  <g stroke="#242126" stroke-width="1.4" stroke-linecap="round">
+    <path d="M174,178 L392,158 L392,172 L174,192 Z" fill="#FFFDFC" />
+    <ellipse cx="174" cy="185" rx="5" ry="7" fill="#EFCAD8" fill-opacity="0.5" />
+  </g>
+
+  <!-- Warp threads stretching from back warp beam to harnesses -->
+  <g stroke="#242126" stroke-width="0.45" stroke-opacity="0.55">
+    <line x1="184" y1="182" x2="210" y2="216" />
+    <line x1="196" y1="181" x2="222" y2="215" />
+    <line x1="208" y1="180" x2="234" y2="214" />
+    <line x1="220" y1="179" x2="246" y2="213" />
+    <line x1="232" y1="178" x2="258" y2="212" />
+    <line x1="244" y1="177" x2="270" y2="211" />
+    <line x1="256" y1="176" x2="282" y2="210" />
+    <line x1="268" y1="175" x2="294" y2="209" />
+    <line x1="280" y1="174" x2="306" y2="208" />
+    <line x1="292" y1="173" x2="318" y2="207" />
+    <line x1="304" y1="172" x2="330" y2="206" />
+    <line x1="316" y1="171" x2="342" y2="205" />
+    <line x1="328" y1="170" x2="354" y2="204" />
+    <line x1="340" y1="169" x2="366" y2="203" />
+    <line x1="352" y1="168" x2="378" y2="202" />
+    <line x1="364" y1="167" x2="390" y2="201" />
+    <line x1="376" y1="166" x2="402" y2="200" />
+  </g>
+
+  <!-- Top Castle / Pulley Cords -->
+  <g stroke="#C5A77B" stroke-width="1" stroke-linecap="round">
+    <line x1="246" y1="120" x2="246" y2="164" />
+    <line x1="366" y1="108" x2="366" y2="152" />
+    <line x1="274" y1="118" x2="274" y2="176" />
+    <line x1="392" y1="106" x2="392" y2="164" />
+  </g>
+
+  <!-- Back Heddle Harness Frame -->
+  <g stroke="#242126" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="204,164 408,144 408,153 204,173" fill="#FFFDFC" stroke-width="1.3" />
+    <polygon points="204,250 408,230 408,238 204,258" fill="#FFFDFC" stroke-width="1.3" />
+    <!-- Vertical heddle wires -->
+    <g stroke="#242126" stroke-width="0.5" stroke-opacity="0.5">
+      <line x1="214" y1="172" x2="214" y2="249" />
+      <line x1="222" y1="171" x2="222" y2="248" />
+      <line x1="230" y1="170" x2="230" y2="247" />
+      <line x1="238" y1="170" x2="238" y2="247" />
+      <line x1="246" y1="169" x2="246" y2="246" />
+      <line x1="254" y1="168" x2="254" y2="245" />
+      <line x1="262" y1="167" x2="262" y2="244" />
+      <line x1="270" y1="167" x2="270" y2="244" />
+      <line x1="278" y1="166" x2="278" y2="243" />
+      <line x1="286" y1="165" x2="286" y2="242" />
+      <line x1="294" y1="164" x2="294" y2="241" />
+      <line x1="302" y1="164" x2="302" y2="241" />
+      <line x1="310" y1="163" x2="310" y2="240" />
+      <line x1="318" y1="162" x2="318" y2="239" />
+      <line x1="326" y1="161" x2="326" y2="238" />
+      <line x1="334" y1="160" x2="334" y2="237" />
+      <line x1="342" y1="160" x2="342" y2="237" />
+      <line x1="350" y1="159" x2="350" y2="236" />
+      <line x1="358" y1="158" x2="358" y2="235" />
+      <line x1="366" y1="157" x2="366" y2="234" />
+      <line x1="374" y1="157" x2="374" y2="234" />
+      <line x1="382" y1="156" x2="382" y2="233" />
+      <line x1="390" y1="155" x2="390" y2="232" />
+      <line x1="398" y1="154" x2="398" y2="231" />
+    </g>
+  </g>
+
+  <!-- Front Beater / Reed Frame -->
+  <g stroke="#242126" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="184,218 398,196 398,208 184,230" fill="#FFFDFC" stroke-width="1.5" />
+    <polygon points="184,274 398,252 398,262 184,284" fill="#FFFDFC" stroke-width="1.5" />
+    <!-- Dense Reed Teeth -->
+    <g stroke="#242126" stroke-width="0.65" stroke-opacity="0.72">
+      <line x1="194" y1="229" x2="194" y2="273" />
+      <line x1="201" y1="228" x2="201" y2="272" />
+      <line x1="208" y1="227" x2="208" y2="271" />
+      <line x1="215" y1="227" x2="215" y2="271" />
+      <line x1="222" y1="226" x2="222" y2="270" />
+      <line x1="229" y1="225" x2="229" y2="269" />
+      <line x1="236" y1="224" x2="236" y2="268" />
+      <line x1="243" y1="224" x2="243" y2="268" />
+      <line x1="250" y1="223" x2="250" y2="267" />
+      <line x1="257" y1="222" x2="257" y2="266" />
+      <line x1="264" y1="222" x2="264" y2="266" />
+      <line x1="271" y1="221" x2="271" y2="265" />
+      <line x1="278" y1="220" x2="278" y2="264" />
+      <line x1="285" y1="219" x2="285" y2="263" />
+      <line x1="292" y1="219" x2="292" y2="263" />
+      <line x1="299" y1="218" x2="299" y2="262" />
+      <line x1="306" y1="217" x2="306" y2="261" />
+      <line x1="313" y1="217" x2="313" y2="261" />
+      <line x1="320" y1="216" x2="320" y2="260" />
+      <line x1="327" y1="215" x2="327" y2="259" />
+      <line x1="334" y1="214" x2="334" y2="258" />
+      <line x1="341" y1="214" x2="341" y2="258" />
+      <line x1="348" y1="213" x2="348" y2="257" />
+      <line x1="355" y1="212" x2="355" y2="256" />
+      <line x1="362" y1="211" x2="362" y2="255" />
+      <line x1="369" y1="211" x2="369" y2="255" />
+      <line x1="376" y1="210" x2="376" y2="254" />
+      <line x1="383" y1="209" x2="383" y2="253" />
+      <line x1="390" y1="209" x2="390" y2="253" />
+    </g>
+  </g>
+
+  <!-- Woven Cloth Plane (stretching forward to breast beam) -->
+  <g>
+    <polygon points="184,284 398,262 316,348 92,374" fill="#FFFDFC" stroke="#242126" stroke-width="1.2" stroke-linejoin="round" />
+    <!-- Subtle woven warp lines on cloth -->
+    <g stroke="#242126" stroke-width="0.4" stroke-opacity="0.35">
+      <line x1="196" y1="283" x2="108" y2="372" />
+      <line x1="214" y1="281" x2="126" y2="370" />
+      <line x1="232" y1="279" x2="144" y2="368" />
+      <line x1="250" y1="277" x2="162" y2="366" />
+      <line x1="268" y1="275" x2="180" y2="364" />
+      <line x1="286" y1="273" x2="198" y2="362" />
+      <line x1="304" y1="271" x2="216" y2="360" />
+      <line x1="322" y1="270" x2="234" y2="358" />
+      <line x1="340" y1="268" x2="252" y2="356" />
+      <line x1="358" y1="266" x2="270" y2="354" />
+      <line x1="376" y1="264" x2="288" y2="352" />
+    </g>
+    <!-- Coloured Woven Textile Stripes (inspired by Loom2.png foreground cloth) -->
+    <polygon points="122,343 345,318 316,348 92,374" fill="url(#clothBlush)" />
+    <!-- Fine weft / border lines -->
+    <line x1="112" y1="353" x2="335" y2="328" stroke="#C48F9F" stroke-width="1.2" />
+    <line x1="104" y1="361" x2="327" y2="336" stroke="#C5A77B" stroke-width="1.1" />
+    <line x1="97" y1="368" x2="320" y2="343" stroke="#242126" stroke-width="0.7" stroke-opacity="0.5" />
+  </g>
+
+  <!-- Front Breast Beam & Cloth Roller -->
+  <g stroke="#242126" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="78,370 326,342 326,356 78,384" fill="#FFFDFC" stroke-width="1.7" />
+    <polygon points="88,386 320,360 320,372 88,398" fill="url(#woodShade)" stroke-width="1.5" />
+  </g>
+
+  <!-- Woven Fringe Hanging Over Front Roller -->
+  <g stroke="#C48F9F" stroke-width="1.1" stroke-linecap="round">
+    <line x1="96" y1="383" x2="90" y2="410" />
+    <line x1="106" y1="382" x2="100" y2="412" />
+    <line x1="116" y1="381" x2="110" y2="411" />
+    <line x1="126" y1="380" x2="120" y2="413" stroke="#C5A77B" />
+    <line x1="136" y1="379" x2="130" y2="412" stroke="#C5A77B" />
+    <line x1="146" y1="378" x2="140" y2="410" />
+    <line x1="156" y1="377" x2="150" y2="409" />
+    <line x1="166" y1="376" x2="160" y2="411" stroke="#242126" stroke-opacity="0.45" />
+    <line x1="176" y1="375" x2="170" y2="410" stroke="#242126" stroke-opacity="0.45" />
+    <line x1="186" y1="374" x2="180" y2="408" />
+    <line x1="196" y1="373" x2="190" y2="407" />
+    <line x1="206" y1="372" x2="200" y2="406" stroke="#C5A77B" />
+    <line x1="216" y1="371" x2="210" y2="405" stroke="#C5A77B" />
+    <line x1="226" y1="370" x2="220" y2="404" />
+    <line x1="236" y1="369" x2="230" y2="402" />
+    <line x1="246" y1="368" x2="240" y2="401" stroke="#242126" stroke-opacity="0.45" />
+    <line x1="256" y1="367" x2="250" y2="400" />
+    <line x1="266" y1="366" x2="260" y2="399" />
+    <line x1="276" y1="365" x2="270" y2="397" stroke="#C5A77B" />
+    <line x1="286" y1="364" x2="280" y2="396" />
+    <line x1="296" y1="363" x2="290" y2="395" />
+  </g>
+
+  <!-- Foreground Left & Right Wooden Frame Uprights & Side Arms -->
+  <g stroke="#242126" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left front upright -->
+    <polygon points="74,292 88,292 88,434 74,434" fill="#FFFDFC" stroke-width="1.8" />
+    <!-- Left diagonal arm connecting back post to front upright -->
+    <polygon points="154,196 168,196 88,298 74,298" fill="#FFFDFC" stroke-width="1.6" />
+    <!-- Right front upright -->
+    <polygon points="318,266 334,266 334,438 318,438" fill="#FFFDFC" stroke-width="1.8" />
+    <!-- Right top diagonal arm -->
+    <polygon points="396,154 412,154 334,274 318,274" fill="#FFFDFC" stroke-width="1.6" />
+    <!-- Tension / ratchet wheel on right upright -->
+    <circle cx="338" cy="294" r="11" fill="#EFCAD8" fill-opacity="0.45" stroke-width="1.4" />
+    <circle cx="338" cy="294" r="3.5" fill="#242126" />
+    <!-- Pegs on uprights -->
+    <circle cx="81" cy="316" r="2.5" fill="#C5A77B" stroke-width="1" />
+    <circle cx="326" cy="350" r="2.5" fill="#C5A77B" stroke-width="1" />
+  </g>
+
+  <!-- Subtle Shuttle resting on the cloth -->
+  <g transform="translate(230, 314) rotate(-8)">
+    <path d="M0,6 Q22,-2 44,6 Q22,14 0,6 Z" fill="#FFFDFC" stroke="#242126" stroke-width="1.2" />
+    <line x1="12" y1="6" x2="32" y2="6" stroke="#C48F9F" stroke-width="2" stroke-linecap="round" />
+  </g>
+</svg>

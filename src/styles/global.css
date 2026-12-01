@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blush: #EFCAD8;
+  --color-soft-pink: #F8E9EE;
+  --color-ivory: #FFFDFC;
+  --color-charcoal: #242126;
+  --color-muted-rose: #C48F9F;
+  --color-champagne: #C5A77B;
+  --color-charcoal-soft: #4A444D;
+  --color-border-rose: #EAD6DD;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --rd-blush: #EFCAD8;
+  --rd-soft-pink: #F8E9EE;
+  --rd-ivory: #FFFDFC;
+  --rd-charcoal: #242126;
+  --rd-muted-rose: #C48F9F;
+  --rd-champagne: #C5A77B;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--rd-ivory);
+  color: var(--rd-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background-color: var(--rd-ivory);
+  color: var(--rd-charcoal);
+}
+
+/* Fluid editorial display scale */
+.heading-display {
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 5vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.heading-section {
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+}
+
+.heading-sub {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.25;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--rd-muted-rose);
+  outline-offset: 3px;
+}
+
+/* Subtle editorial divider */
+.editorial-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(196, 143, 159, 0.45) 25%,
+    rgba(197, 167, 123, 0.5) 50%,
+    rgba(196, 143, 159, 0.45) 75%,
+    transparent 100%
+  );
+}
+
+/* Watercolor soft wash inspired by the original logo & visiting card */
+.blush-wash {
+  background:
+    radial-gradient(ellipse 65% 55% at 15% 20%, rgba(239, 202, 216, 0.42) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(248, 233, 238, 0.78) 0%, transparent 70%),
+    var(--rd-ivory);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
