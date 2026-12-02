@@ -8,7 +8,8 @@ import {
   Send,
 } from 'lucide-react';
 import { useState } from 'react';
-import { buildWhatsAppUrl, businessInfo } from '../data/business';
+import { getWhatsAppLink } from '../Config/whatsapp';
+import { businessInfo } from '../data/business';
 import { collections } from '../data/collections';
 import { InstagramIcon } from './Icons';
 
@@ -53,20 +54,13 @@ export function ContactSection() {
     ].join('\n');
 
     setPreparedMessage(formatted);
-    const waUrl = buildWhatsAppUrl(formatted);
+    const waUrl = getWhatsAppLink(formatted);
 
-    if (waUrl) {
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-      setStatusNotice({
-        type: 'whatsapp-opened',
-        text: 'WhatsApp has been opened with your prefilled enquiry. Please tap Send inside WhatsApp to complete your enquiry.',
-      });
-    } else {
-      setStatusNotice({
-        type: 'pending-config',
-        text: 'Your enquiry message is ready below. Direct WhatsApp routing will activate once the verified business WhatsApp number is configured in src/data/business.js. You may copy this message or reach us on Instagram.',
-      });
-    }
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    setStatusNotice({
+      type: 'whatsapp-opened',
+      text: 'WhatsApp has been opened with your prefilled enquiry. Please tap Send inside WhatsApp to complete your enquiry.',
+    });
   };
 
   const handleCopy = async () => {
@@ -80,7 +74,7 @@ export function ContactSection() {
     }
   };
 
-  const directWaUrl = buildWhatsAppUrl(
+  const directWaUrl = getWhatsAppLink(
     'Hello RD Ethnic Wear, I would like to connect regarding your saree collections.'
   );
 

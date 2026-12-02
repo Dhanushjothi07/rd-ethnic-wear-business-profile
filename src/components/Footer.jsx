@@ -1,5 +1,6 @@
 import { MapPin, MessageCircle } from 'lucide-react';
-import { buildWhatsAppUrl, businessInfo } from '../data/business';
+import { getWhatsAppLink } from '../Config/whatsapp';
+import { businessInfo } from '../data/business';
 import { InstagramIcon } from './Icons';
 
 const QUICK_LINKS = [
@@ -14,7 +15,7 @@ const QUICK_LINKS = [
 const CURRENT_YEAR = new Date().getFullYear();
 
 export function Footer() {
-  const waUrl = buildWhatsAppUrl(
+  const waUrl = getWhatsAppLink(
     'Hello RD Ethnic Wear, I would like to connect regarding your saree collections.'
   );
 
