@@ -7,17 +7,17 @@
 export const galleryItems = [
   {
     id: 'gal-01',
-    title: 'Timeless Maroon Zari Silk',
-    caption: 'Classic maroon silk drape finished with lustrous gold zari.',
-    image: '/images/Catalogue/catalouge3.jpg',
-    alt: 'Model wearing a deep maroon silk saree with gold zari border in a sunlit courtyard',
+    title: 'Maroon & Blush Zari Silk',
+    caption: 'Deep maroon silk paired with a luminous blush-pink gold zari border.',
+    image: '/images/gallery/gallery-maroon-blush-zari.jpg',
+    alt: 'Folded maroon silk saree with pastel blush-pink and gold zari border beside jasmine and a brass diya',
   },
   {
     id: 'gal-02',
-    title: 'Crimson Heritage Drape',
-    caption: 'Radiant crimson weave celebrated across generations.',
-    image: '/images/Catalogue/Catalouge9.jpg',
-    alt: 'Editorial photograph of a crimson saree flowing across sandstone architecture',
+    title: 'Wine Checked Gold-Zari Silk',
+    caption: 'Fine gold-checked burgundy silk finished with a classic woven border.',
+    image: '/images/gallery/gallery-wine-checked-zari.jpg',
+    alt: 'Folded burgundy checked silk saree with ornate gold zari border on ivory satin',
   },
   {
     id: 'gal-03',

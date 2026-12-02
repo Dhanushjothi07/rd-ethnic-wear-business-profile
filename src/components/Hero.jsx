@@ -96,13 +96,13 @@ export function Hero() {
               <div className="col-span-7 overflow-hidden rounded-2xl border border-border-rose bg-ivory shadow-sm">
                 <div className="aspect-[4/5] w-full overflow-hidden">
                   <img
-                    src="/images/collections/silk-sarees.webp"
-                    alt="Rich magenta, emerald, plum, and teal silk sarees with gold zari borders"
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                    src="/images/Catalogue/Catalouge9.jpg"
+                    alt="Crimson traditional saree draped along sandstone stairs — Rich because woven with blessings"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                     loading="eager"
                     fetchPriority="high"
-                    width="900"
-                    height="900"
+                    width="735"
+                    height="919"
                   />
                 </div>
               </div>

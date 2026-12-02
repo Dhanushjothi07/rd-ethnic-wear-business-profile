@@ -12,8 +12,8 @@ export const collections = [
     subtitle: 'Lustrous Drapes & Rich Zari Borders',
     description:
       'Timeless silk drapes in jewel and classic hues, finished with intricate zari borders suited for weddings, receptions, and cherished family celebrations.',
-    image: '/images/collections/silk-sarees.webp',
-    alt: 'Folded stack of rich magenta, emerald, plum, and teal silk sarees with gold zari borders',
+    image: '/images/Catalogue/catalouge6.jpg',
+    alt: 'Folded stack of gold, royal purple, mustard, and bronze silk sarees with intricate zari borders',
     occasion: 'Weddings & Grand Celebrations',
     order: 1,
     featuredLayout: 'large',
@@ -48,8 +48,8 @@ export const collections = [
     subtitle: 'Curated Statement Weaves',
     description:
       'Distinctive colour palettes and refined border motifs chosen for milestone events, gifting, and memorable evening gatherings.',
-    image: '/images/collections/special-occasion-sarees.webp',
-    alt: 'Curated woven basket of coral, ivory, purple, and olive sarees with zari borders',
+    image: '/images/Catalogue/catalouge2.jpg',
+    alt: 'Curated flat-lay of checked silk sarees in crimson, royal blue, emerald, magenta, and coral',
     occasion: 'Milestones, Receptions & Gifting',
     order: 4,
     featuredLayout: 'standard',
@@ -60,8 +60,8 @@ export const collections = [
     subtitle: 'Breathable Elegance for Everyday Grace',
     description:
       'Lightweight, comfortable drapes with crisp textures and classic borders—effortless to wear from morning rituals to refined daytime occasions.',
-    image: '/images/collections/traditional-sarees.webp',
-    alt: 'Lightweight traditional cotton-inspired saree drape with subtle gold border',
+    image: '/images/collections/collection-mint-maroon.jpg',
+    alt: 'Mint green and maroon checked saree with crisp woven texture and gold zari border',
     occasion: 'Daytime Gatherings & Everyday Elegance',
     order: 5,
     featuredLayout: 'standard',
@@ -72,8 +72,8 @@ export const collections = [
     subtitle: 'Distinctive Geometric Artistry',
     description:
       'Celebrated for expressive motifs and harmonious colour contrasts, bringing together heritage-inspired patterning and contemporary sophistication.',
-    image: '/images/collections/silk-sarees.webp',
-    alt: 'Richly patterned ethnic sarees in jewel tones with traditional borders',
+    image: '/images/collections/collection-purple-magenta.jpg',
+    alt: 'Deep purple and magenta geometric checked sarees with traditional zari borders',
     occasion: 'Cultural Events & Contemporary Ethnic Styling',
     order: 6,
     featuredLayout: 'standard',
