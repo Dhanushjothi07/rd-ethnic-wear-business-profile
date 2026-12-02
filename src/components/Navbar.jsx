@@ -54,10 +54,12 @@ export function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  // Accessible Escape key & focus management for mobile drawer
+  // Accessible Escape key, body scroll lock & focus management for mobile drawer
   useEffect(() => {
     if (!menuOpen) return undefined;
     closeButtonRef.current?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -66,7 +68,10 @@ export function Navbar() {
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [menuOpen]);
 
   const handleLinkClick = () => {
@@ -98,13 +103,14 @@ export function Navbar() {
   };
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'border-b border-border-rose/90 bg-ivory/95 backdrop-blur-md shadow-xs'
-          : 'border-b border-border-rose/60 bg-ivory/95 backdrop-blur-sm'
-      }`}
-    >
+    <>
+      <header
+        className={`sticky top-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? 'border-b border-border-rose/90 bg-ivory/95 backdrop-blur-md shadow-xs'
+            : 'border-b border-border-rose/60 bg-ivory/95 backdrop-blur-sm'
+        }`}
+      >
       {/* Top Provenance Strip (inspired by reference top bar, using brand charcoal & ivory) */}
       <div className="bg-charcoal px-4 py-1.5 text-center text-[10px] tracking-[0.22em] text-ivory/95 uppercase sm:text-[11px]">
         <p className="truncate">
@@ -228,22 +234,23 @@ export function Navbar() {
           />
         </div>
       </nav>
+      </header>
 
-      {/* Mobile & Tablet Navigation Drawer */}
+      {/* Mobile & Tablet Navigation Drawer (rendered outside <header> so backdrop-blur never traps fixed positioning) */}
       {menuOpen && (
         <div
-          className="fixed inset-0 z-50 lg:hidden"
+          className="fixed inset-0 z-[60] lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
         >
           <div
-            className="fixed inset-0 bg-charcoal/35 backdrop-blur-xs"
+            className="fixed inset-0 bg-charcoal/50 backdrop-blur-xs"
             onClick={() => setMenuOpen(false)}
           />
           <div
             id="mobile-nav-drawer"
-            className="fixed inset-y-0 left-0 flex w-full max-w-xs flex-col justify-between bg-ivory p-6 shadow-xl"
+            className="fixed inset-y-0 left-0 flex h-dvh w-full max-w-xs flex-col justify-between overflow-y-auto bg-[#FFFDFC] p-6 shadow-2xl"
           >
             <div>
               <div className="flex items-center justify-between border-b border-border-rose pb-4">
@@ -311,6 +318,6 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
