@@ -1,11 +1,12 @@
+
 import { ArrowUp, MessageCircle } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { buildWhatsAppUrl } from '../data/business';
+import { getWhatsAppLink } from '../Config/whatsapp';
 
 /**
  * Reusable WhatsApp Enquiry Button.
- * Reads the central WhatsApp number from business.js.
- * If not configured yet, scrolls smoothly to the #contact enquiry composer.
+ * Uses the server-side WhatsApp redirect API.
+ * If unavailable or not configured, scrolls to the Contact section.
  */
 export function WhatsAppCTA({
   message = 'Hello RD Ethnic Wear, I would like to enquire about your saree collections.',
@@ -14,7 +15,7 @@ export function WhatsAppCTA({
   className = '',
   onFallbackClick,
 }) {
-  const url = buildWhatsAppUrl(message);
+  const url = getWhatsAppLink(message);
 
   const baseStyles =
     'inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-muted-rose cursor-pointer';
@@ -29,31 +30,25 @@ export function WhatsAppCTA({
       'bg-charcoal text-ivory hover:bg-charcoal-soft px-4 py-2 text-xs uppercase tracking-widest',
   };
 
-  if (url) {
-    return (
-      <a
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`${baseStyles} ${variants[variant]} ${className}`}
-      >
-        <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-        <span>{label}</span>
-      </a>
-    );
-  }
+  const handleFallback = (e) => {
+    if (onFallbackClick) {
+      e.preventDefault();
+      onFallbackClick(message);
+    }
+  };
 
   return (
     <a
-      href="#contact"
-      onClick={(e) => {
-        if (onFallbackClick) {
-          e.preventDefault();
-          onFallbackClick(message);
-        }
-      }}
-      className={`${baseStyles} ${variants[variant]} ${className}`}
-      title="Compose your WhatsApp enquiry in the Contact section"
+      href={url || '#contact'}
+      target={url ? '_blank' : undefined}
+      rel={url ? 'noopener noreferrer' : undefined}
+      onClick={!url ? handleFallback : undefined}
+      className={`${baseStyles} ${variants[variant] || variants.primary} ${className}`}
+      title={
+        url
+          ? 'Connect with RD Ethnic Wear on WhatsApp'
+          : 'Compose your enquiry in the Contact section'
+      }
     >
       <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
       <span>{label}</span>
@@ -62,24 +57,32 @@ export function WhatsAppCTA({
 }
 
 /**
- * Floating WhatsApp + Back-to-Top action bar (mobile & desktop friendly).
+ * Floating WhatsApp + Back-to-Top action bar.
+ * Uses the same server-side WhatsApp integration.
  */
 export function FloatingActions() {
   const [showTop, setShowTop] = useState(false);
-  const waUrl = buildWhatsAppUrl(
-    'Hello RD Ethnic Wear, I scanned your profile and would love to know more about your sarees.'
-  );
+
+  const message =
+    'Hello RD Ethnic Wear, I scanned your profile and would love to know more about your sarees.';
+
+  const waUrl = getWhatsAppLink(message);
 
   useEffect(() => {
     const onScroll = () => {
       setShowTop(window.scrollY > 480);
     };
+
     window.addEventListener('scroll', onScroll, { passive: true });
+
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    });
   };
 
   return (
@@ -95,27 +98,18 @@ export function FloatingActions() {
         </button>
       )}
 
-      {waUrl ? (
-        <a
-          href={waUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Enquire on WhatsApp"
-          className="flex items-center gap-2 rounded-full bg-charcoal px-4 py-3 text-xs font-medium tracking-wider text-ivory uppercase shadow-md transition hover:bg-charcoal-soft"
-        >
-          <MessageCircle className="h-4 w-4 text-blush" aria-hidden="true" />
-          <span className="hidden sm:inline">WhatsApp Enquiry</span>
-        </a>
-      ) : (
-        <a
-          href="#contact"
-          aria-label="Enquire with RD Ethnic Wear"
-          className="flex items-center gap-2 rounded-full bg-charcoal px-4 py-3 text-xs font-medium tracking-wider text-ivory uppercase shadow-md transition hover:bg-charcoal-soft"
-        >
-          <MessageCircle className="h-4 w-4 text-blush" aria-hidden="true" />
-          <span className="hidden sm:inline">Enquire Now</span>
-        </a>
-      )}
+      <a
+        href={waUrl || '#contact'}
+        target={waUrl ? '_blank' : undefined}
+        rel={waUrl ? 'noopener noreferrer' : undefined}
+        aria-label="Enquire on WhatsApp"
+        className="flex items-center gap-2 rounded-full bg-charcoal px-4 py-3 text-xs font-medium tracking-wider text-ivory uppercase shadow-md transition hover:bg-charcoal-soft"
+      >
+        <MessageCircle className="h-4 w-4 text-blush" aria-hidden="true" />
+        <span className="hidden sm:inline">
+          {waUrl ? 'WhatsApp Enquiry' : 'Enquire Now'}
+        </span>
+      </a>
     </div>
   );
 }
