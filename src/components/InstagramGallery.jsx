@@ -34,7 +34,7 @@ export function InstagramGallery() {
   const [leadItem, ...supportingItems] = galleryItems;
 
   return (
-    <section id="gallery" className="bg-ivory py-16 sm:py-20 lg:py-24">
+    <section className="bg-ivory py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Header */}
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
@@ -96,8 +96,11 @@ export function InstagramGallery() {
               >
                 <img
                   src={item.image}
+                  srcSet={item.imageSrcSet}
+                  sizes={item.imageSizes}
                   alt={item.alt}
                   loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.04]"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/75 via-charcoal/20 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">

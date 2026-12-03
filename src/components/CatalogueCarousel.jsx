@@ -40,7 +40,10 @@ const CATALOGUE_SLIDES = [
     title: 'Jewel-Tone Checked Silk Edit',
     subtitle: 'Curated Festive Palette',
     note: 'Vibrant checked weaves in crimson, royal blue, emerald, magenta, and coral with gold zari.',
-    image: '/images/Catalogue/catalouge2.jpg',
+    image: '/images/Catalogue/catalouge2-960.webp',
+    imageSrcSet:
+      '/images/Catalogue/catalouge2-480.webp 480w, /images/Catalogue/catalouge2-960.webp 960w',
+    imageSizes: '(max-width: 640px) 92vw, 405px',
     alt: 'Folded collection of checked silk sarees in crimson, royal blue, emerald, magenta, and coral',
   },
 ];
@@ -140,8 +143,11 @@ export function CatalogueCarousel() {
                 <img
                   key={slide.id}
                   src={slide.image}
+                  srcSet={slide.imageSrcSet}
+                  sizes={slide.imageSizes}
                   alt={slide.alt}
                   loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
                   className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500 ${
                     idx === activeIndex
                       ? 'opacity-100'
@@ -207,7 +213,7 @@ export function CatalogueCarousel() {
                     className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                       isCurrent
                         ? 'w-8 bg-charcoal'
-                        : 'w-2.5 bg-muted-rose/45 hover:bg-muted-rose'
+                        : 'w-2.5 bg-muted-rose/75 hover:bg-muted-rose'
                     }`}
                   />
                 );

@@ -163,7 +163,7 @@ export function Navbar() {
           >
             <div className="h-14 w-14 overflow-hidden rounded-full border border-border-rose/85 bg-soft-pink/35 p-0.5 transition-transform duration-300 group-hover:scale-[1.03]">
               <img
-                src="/logo/rd-ethnic-wear-logo.webp"
+                src="/logo/rd-ethnic-wear-logo-128.webp"
                 alt="RD Ethnic Wear original feather logo"
                 className="h-full w-full rounded-full object-contain"
                 width="56"
@@ -210,7 +210,7 @@ export function Navbar() {
           >
             <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full border border-border-rose/80 bg-soft-pink/35 p-0.5 sm:h-11 sm:w-11">
               <img
-                src="/logo/rd-ethnic-wear-logo.webp"
+                src="/logo/rd-ethnic-wear-logo-128.webp"
                 alt="RD Ethnic Wear original feather logo"
                 className="h-full w-full rounded-full object-contain"
                 width="44"
@@ -256,7 +256,7 @@ export function Navbar() {
               <div className="flex items-center justify-between border-b border-border-rose pb-4">
                 <div className="flex items-center gap-3">
                   <img
-                    src="/logo/rd-ethnic-wear-logo.webp"
+                    src="/logo/rd-ethnic-wear-logo-128.webp"
                     alt="RD Ethnic Wear"
                     className="h-10 w-10 rounded-full border border-border-rose/70 object-contain"
                     width="40"

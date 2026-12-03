@@ -7,7 +7,7 @@ import {
   Phone,
   Send,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { getWhatsAppLink } from '../Config/whatsapp';
 import { businessInfo } from '../data/business';
 import { collections } from '../data/collections';
@@ -23,7 +23,10 @@ export function ContactSection() {
   const [errors, setErrors] = useState({});
   const [statusNotice, setStatusNotice] = useState(null);
   const [preparedMessage, setPreparedMessage] = useState('');
+  const [whatsappUrl, setWhatsappUrl] = useState('');
   const [copied, setCopied] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const isSubmittingRef = useRef(false);
 
   const validate = () => {
     const nextErrors = {};
@@ -40,10 +43,16 @@ export function ContactSection() {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmittingRef.current || isSubmitting) return;
+    isSubmittingRef.current = true;
     setStatusNotice(null);
-    if (!validate()) return;
+    setWhatsappUrl('');
+    if (!validate()) {
+      isSubmittingRef.current = false;
+      return;
+    }
 
     const formatted = [
       `Hello ${businessInfo.brandName},`,
@@ -54,13 +63,57 @@ export function ContactSection() {
     ].join('\n');
 
     setPreparedMessage(formatted);
-    const waUrl = getWhatsAppLink(formatted);
+    setIsSubmitting(true);
 
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
-    setStatusNotice({
-      type: 'whatsapp-opened',
-      text: 'WhatsApp has been opened with your prefilled enquiry. Please tap Send inside WhatsApp to complete your enquiry.',
-    });
+    // Open blank tab synchronously before async fetch to avoid popup blockers
+    const whatsappWindow = window.open('', '_blank');
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
+    }
+
+    try {
+      const response = await fetch('/api/whatsapp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: formatted }),
+      });
+
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data?.url) {
+        throw new Error(
+          data?.error || 'Unable to connect to WhatsApp right now.'
+        );
+      }
+
+      setWhatsappUrl(data.url);
+
+      if (whatsappWindow && !whatsappWindow.closed) {
+        whatsappWindow.location.href = data.url;
+        setStatusNotice({
+          type: 'whatsapp-opened',
+          text: 'WhatsApp has been opened with your prefilled enquiry. Please tap Send inside WhatsApp to complete your enquiry.',
+        });
+      } else {
+        setStatusNotice({
+          type: 'whatsapp-ready',
+          text: 'Your WhatsApp enquiry is ready. Please click Open WhatsApp below to continue in a new tab.',
+        });
+      }
+    } catch (err) {
+      if (whatsappWindow && !whatsappWindow.closed) {
+        whatsappWindow.close();
+      }
+      setWhatsappUrl('');
+      setStatusNotice({
+        type: 'error',
+        text:
+          err?.message ||
+          'Unable to open WhatsApp automatically. Please copy your enquiry message below to send it directly.',
+      });
+    } finally {
+      isSubmittingRef.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   const handleCopy = async () => {
@@ -80,7 +133,6 @@ export function ContactSection() {
 
   return (
     <section
-      id="contact"
       className="border-t border-border-rose/70 bg-soft-pink/45 py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
@@ -219,6 +271,11 @@ export function ContactSection() {
               <p className="mt-1 text-xs text-charcoal-soft">
                 Fill in your details below to compose a direct WhatsApp enquiry.
               </p>
+              <p className="mt-2 text-xs leading-relaxed text-charcoal-soft">
+                Your details are included in your pre-filled WhatsApp enquiry.
+                Review the message before tapping Send. Please avoid sharing
+                sensitive personal information.
+              </p>
 
               <div className="mt-6 grid gap-5 sm:grid-cols-2">
                 <div>
@@ -328,19 +385,40 @@ export function ContactSection() {
               <div className="mt-6">
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3 text-sm font-medium tracking-wide text-ivory transition hover:bg-charcoal-soft sm:w-auto cursor-pointer"
+                  disabled={isSubmitting}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3 text-sm font-medium tracking-wide text-ivory transition hover:bg-charcoal-soft disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto cursor-pointer"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>Continue to WhatsApp</span>
+                  <span>
+                    {isSubmitting ? 'Opening WhatsApp...' : 'Continue to WhatsApp'}
+                  </span>
                 </button>
               </div>
 
               {statusNotice && (
                 <div
-                  role="status"
-                  className="mt-5 rounded-xl border border-border-rose bg-soft-pink/60 p-4 text-xs leading-relaxed text-charcoal"
+                  role={statusNotice.type === 'error' ? 'alert' : 'status'}
+                  className={`mt-5 rounded-xl border p-4 text-xs leading-relaxed ${
+                    statusNotice.type === 'error'
+                      ? 'border-rose-300 bg-rose-50 text-rose-900'
+                      : 'border-border-rose bg-soft-pink/60 text-charcoal'
+                  }`}
                 >
                   <p>{statusNotice.text}</p>
+
+                  {whatsappUrl && (
+                    <div className="mt-3">
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-charcoal px-4 py-2 text-xs font-medium tracking-wide text-ivory transition hover:bg-charcoal-soft"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Open WhatsApp</span>
+                      </a>
+                    </div>
+                  )}
 
                   {preparedMessage && (
                     <div className="mt-3 rounded-lg border border-border-rose bg-ivory p-3">

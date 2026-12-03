@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import * as m from 'motion/react-m';
 import { businessInfo } from '../data/business';
 
 const HERITAGE_PILLARS = [
@@ -25,7 +25,7 @@ export function BrandStory() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left: Brand Story & Editorial Copy */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -77,10 +77,10 @@ export function BrandStory() {
                 RD Ethnic Wear — Tradition Woven in Elegance.
               </p>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* Right: Editorial Loom & Craftsmanship Collage (3 supplied heritage photographs) */}
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -92,9 +92,14 @@ export function BrandStory() {
               <figure className="col-span-7 overflow-hidden rounded-xl border border-border-rose bg-soft-pink/25 p-1.5 sm:p-2">
                 <div className="aspect-[3/4] w-full overflow-hidden rounded-lg">
                   <img
-                    src="/images/Catalogue/loom%20machine1.jpg"
+                    src="/images/Catalogue/loom-machine1-735.webp"
+                    srcSet="/images/Catalogue/loom-machine1-400.webp 400w, /images/Catalogue/loom-machine1-735.webp 735w"
+                    sizes="(max-width: 1024px) 55vw, 340px"
                     alt="Traditional wooden handloom with artisan hands weaving a rich magenta and purple silk saree with gold zari borders"
                     loading="lazy"
+                    decoding="async"
+                    width="735"
+                    height="985"
                     className="h-full w-full object-cover object-center"
                   />
                 </div>
@@ -105,9 +110,14 @@ export function BrandStory() {
                 <figure className="overflow-hidden rounded-xl border border-border-rose bg-soft-pink/25 p-1.5">
                   <div className="aspect-[4/5] w-full overflow-hidden rounded-lg">
                     <img
-                      src="/images/Catalogue/loom4.jpg"
+                      src="/images/Catalogue/loom4-800.webp"
+                      srcSet="/images/Catalogue/loom4-400.webp 400w, /images/Catalogue/loom4-800.webp 800w"
+                      sizes="(max-width: 1024px) 40vw, 240px"
                       alt="Artisan spinning natural yarn on a traditional wooden spinning wheel — Threads of heritage"
                       loading="lazy"
+                      decoding="async"
+                      width="800"
+                      height="1000"
                       className="h-full w-full object-cover object-center"
                     />
                   </div>
@@ -116,9 +126,14 @@ export function BrandStory() {
                 <figure className="overflow-hidden rounded-xl border border-border-rose bg-soft-pink/25 p-1.5">
                   <div className="aspect-[4/5] w-full overflow-hidden rounded-lg">
                     <img
-                      src="/images/Catalogue/loom%20machine2.jpg"
+                      src="/images/Catalogue/loom-machine2-736.webp"
+                      srcSet="/images/Catalogue/loom-machine2-400.webp 400w, /images/Catalogue/loom-machine2-736.webp 736w"
+                      sizes="(max-width: 1024px) 40vw, 240px"
                       alt="Master weaver hand-finishing crimson floral gold zari saree borders — Woven with purpose"
                       loading="lazy"
+                      decoding="async"
+                      width="736"
+                      height="1307"
                       className="h-full w-full object-cover object-center"
                     />
                   </div>
@@ -134,7 +149,7 @@ export function BrandStory() {
                 Weaving Heritage
               </span>
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Heritage Pillars Row */}

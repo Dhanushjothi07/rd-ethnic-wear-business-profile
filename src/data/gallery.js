@@ -23,7 +23,10 @@ export const galleryItems = [
     id: 'gal-03',
     title: 'Jewel-Tone Checked Silks',
     caption: 'Festive spectrum of crimson, royal blue, emerald & magenta.',
-    image: '/images/Catalogue/catalouge2.jpg',
+    image: '/images/Catalogue/catalouge2-960.webp',
+    imageSrcSet:
+      '/images/Catalogue/catalouge2-480.webp 480w, /images/Catalogue/catalouge2-960.webp 960w',
+    imageSizes: '(max-width: 1024px) 45vw, 320px',
     alt: 'Folded stack of jewel-tone checked silk sarees with gold zari borders',
   },
   {

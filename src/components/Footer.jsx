@@ -27,7 +27,7 @@ export function Footer() {
           <div className="md:col-span-5">
             <div className="flex items-center gap-3.5">
               <img
-                src="/logo/rd-ethnic-wear-logo.webp"
+                src="/logo/rd-ethnic-wear-logo-128.webp"
                 alt="RD Ethnic Wear original logo"
                 className="h-16 w-16 rounded-xl border border-border-rose object-contain bg-soft-pink/40 p-0.5"
                 width="64"

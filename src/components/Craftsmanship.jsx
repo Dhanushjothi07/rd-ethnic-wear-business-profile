@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import * as m from 'motion/react-m';
 
 const STORYTELLING_THEMES = [
   {
@@ -31,7 +31,6 @@ const STORYTELLING_THEMES = [
 export function Craftsmanship() {
   return (
     <section
-      id="craftsmanship"
       className="blush-wash border-y border-border-rose/70 py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
@@ -98,7 +97,7 @@ export function Craftsmanship() {
           {/* Right 5 Storytelling Blocks */}
           <div className="space-y-5 lg:col-span-7">
             {STORYTELLING_THEMES.map((theme, idx) => (
-              <motion.article
+              <m.article
                 key={theme.number}
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -119,7 +118,7 @@ export function Craftsmanship() {
                     </p>
                   </div>
                 </div>
-              </motion.article>
+              </m.article>
             ))}
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { motion } from 'motion/react';
+import * as m from 'motion/react-m';
 import { collections } from '../data/collections';
 import { WhatsAppCTA } from './WhatsAppButton';
 
@@ -56,7 +56,7 @@ export function Collections({ onSelectCategory }) {
               idx === 0 || idx === 1 ? 'aspect-[16/11]' : 'aspect-[4/3]';
 
             return (
-              <motion.article
+              <m.article
                 key={item.id}
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -68,11 +68,14 @@ export function Collections({ onSelectCategory }) {
                   <div className={`${aspectClass} w-full overflow-hidden bg-soft-pink/50`}>
                     <img
                       src={item.image}
+                      srcSet={item.imageSrcSet}
+                      sizes={item.imageSizes}
                       alt={item.alt}
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                      width="800"
-                      height="600"
+                      width={item.imageWidth || 800}
+                      height={item.imageHeight || 600}
                     />
                   </div>
 
@@ -106,7 +109,7 @@ export function Collections({ onSelectCategory }) {
                     message={`Hello RD Ethnic Wear, I would like to explore your ${item.name} collection. Please share available designs.`}
                   />
                 </div>
-              </motion.article>
+              </m.article>
             );
           })}
         </div>

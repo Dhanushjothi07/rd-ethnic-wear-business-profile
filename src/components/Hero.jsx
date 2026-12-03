@@ -1,5 +1,4 @@
 import { ArrowRight, Sparkles } from 'lucide-react';
-import { motion } from 'motion/react';
 import { businessInfo } from '../data/business';
 import { WhatsAppCTA } from './WhatsAppButton';
 
@@ -18,12 +17,7 @@ export function Hero() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-10 lg:py-20">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-            className="lg:col-span-6"
-          >
+          <div className="lg:col-span-6">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border-rose bg-ivory/85 px-3.5 py-1.5 text-xs tracking-[0.18em] text-charcoal-soft uppercase">
               <Sparkles
                 className="h-3.5 w-3.5 text-champagne"
@@ -66,7 +60,7 @@ export function Hero() {
             {/* Subtle Brand Stationery Signature */}
             <div className="mt-10 flex items-center gap-4 border-t border-border-rose/80 pt-6">
               <img
-                src="/logo/rd-ethnic-wear-logo.webp"
+                src="/logo/rd-ethnic-wear-logo-128.webp"
                 alt="RD Ethnic Wear Official Crest"
                 className="h-14 w-14 rounded-lg border border-border-rose/70 object-contain bg-soft-pink/40 p-0.5"
                 width="56"
@@ -82,21 +76,18 @@ export function Hero() {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Asymmetrical Editorial Photography */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: 'easeOut' }}
-            className="lg:col-span-6"
-          >
+          <div className="lg:col-span-6">
             <div className="relative grid grid-cols-12 gap-3 sm:gap-4">
               {/* Main Hero Saree Stack */}
               <div className="col-span-7 overflow-hidden rounded-2xl border border-border-rose bg-ivory shadow-sm">
                 <div className="aspect-[4/5] w-full overflow-hidden">
                   <img
-                    src="/images/Catalogue/Catalouge9.jpg"
+                    src="/images/Catalogue/Catalouge9.webp"
+                    srcSet="/images/Catalogue/Catalouge9-400.webp 400w, /images/Catalogue/Catalouge9.webp 735w"
+                    sizes="(max-width: 1024px) 58vw, 340px"
                     alt="Crimson traditional saree draped along sandstone stairs — Rich because woven with blessings"
                     className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
                     loading="eager"
@@ -133,7 +124,7 @@ export function Hero() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
